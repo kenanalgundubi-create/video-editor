@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محرر فيديو بسيط</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>🎬 محرر فيديو بسيط</h1>
+
+  <label class="btn" for="file">اختر فيديو</label>
+  <input type="file" id="file" accept="video/*" hidden>
+
+  <div class="stage" id="stage">
+    <video id="video" controls playsinline></video>
+    <div id="overlay"></div>
+  </div>
+
+  <section class="card">
+    <h2>✂️ القص</h2>
+    <div class="row">
+      <label>البداية (ثانية)<input type="number" id="start" min="0" step="0.1" value="0"></label>
+      <button id="setStart" type="button">الوقت الحالي</button>
+    </div>
+    <div class="row">
+      <label>النهاية (ثانية)<input type="number" id="end" min="0" step="0.1" value="0"></label>
+      <button id="setEnd" type="button">الوقت الحالي</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🔤 النص</h2>
+    <label>النص<input type="text" id="text" placeholder="اكتب هنا..."></label>
+    <div class="row">
+      <label>الحجم<input type="range" id="size" min="3" max="20" value="8"></label>
+      <label>اللون<input type="color" id="color" value="#ffffff"></label>
+    </div>
+    <label>المكان
+      <select id="pos">
+        <option value="top">فوق</option>
+        <option value="center">وسط</option>
+        <option value="bottom" selected>تحت</option>
+      </select>
+    </label>
+  </section>
+
+  <button id="export" class="btn primary" disabled>تصدير الفيديو</button>
+  <p id="status"></p>
+  <div id="result"></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
